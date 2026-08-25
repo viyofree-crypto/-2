@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>정보경 연애 운세</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffe4ec, #fff5f8);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 50px 30px;
+            border-radius: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            color: #ff4f81;
+        }
+
+        .subtitle {
+            color: #777;
+        }
+
+        .coin {
+            width: 180px;
+            height: 180px;
+            margin: 30px auto;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #ffd700, #f5a900);
+            border: 8px solid #e49a00;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 70px;
+            cursor: pointer;
+            box-shadow: 0 10px 0 #c88700,
+                        0 20px 30px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+
+        .coin:hover {
+            transform: scale(1.05);
+        }
+
+        .coin:active {
+            transform: scale(0.95);
+        }
+
+        .flipping {
+            animation: flip 0.8s ease;
+        }
+
+        @keyframes flip {
+            0% {
+                transform: rotateY(0deg);
+            }
+
+            50% {
+                transform: rotateY(900deg) scale(1.1);
+            }
+
+            100% {
+                transform: rotateY(1800deg);
+            }
+        }
+
+        .result {
+            min-height: 130px;
+            margin-top: 25px;
+        }
+
+        .days {
+            font-size: 55px;
+            font-weight: bold;
+            color: #ff3f78;
+        }
+
+        .message {
+            font-size: 20px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        button,
+        .home-link {
+            display: inline-block;
+            border: none;
+            background: #ff4f81;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            margin: 5px;
+        }
+
+        button:hover,
+        .home-link:hover {
+            background: #e83e6f;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>❤️ 정보경 연애 운세 ❤️</h1>
+
+        <p class="subtitle">
+            정보경은 남자친구와 과연 며칠이나 사귈까?
+        </p>
+
+        <!-- 동전 -->
+        <div class="coin" id="coin" onclick="flipCoin()">
+            🪙
+        </div>
+
+        <p>동전을 클릭해보세요!</p>
+
+        <!-- 결과 -->
+        <div class="result" id="result">
+            결과가 여기에 나타납니다 💕
+        </div>
+
+        <button onclick="flipCoin()">
+            다시 돌리기 🔄
+        </button>
+
+        <!-- 홈페이지 이동 링크 -->
+        <a
+            href="https://example.com"
+            target="_blank"
+            class="home-link">
+            🏠 홈페이지 바로가기
+        </a>
+
+    </div>
+
+    <script>
+
+        function flipCoin() {
+
+            const coin = document.getElementById("coin");
+            const result = document.getElementById("result");
+
+            coin.classList.remove("flipping");
+
+            void coin.offsetWidth;
+
+            coin.classList.add("flipping");
+
+            result.innerHTML = `
+                <div>운명을 계산하는 중... 💫</div>
+            `;
+
+            setTimeout(function() {
+
+                const days = Math.floor(Math.random() * 100) + 1;
+
+                let message;
+
+                if (days <= 10) {
+                    message = "앗... 조금 더 노력해야겠어요 😂";
+                } 
+                else if (days <= 30) {
+                    message = "그래도 한 달은 간다! 💕";
+                } 
+                else if (days <= 60) {
+                    message = "오오! 꽤 오래 가는데요? 😍";
+                } 
+                else if (days <= 90) {
+                    message = "장기 연애의 기운이 보입니다! 💖";
+                } 
+                else {
+                    message = "이 정도면 거의 운명입니다! 💍❤️";
+                }
+
+                result.innerHTML = `
+                    <div class="days">${days}일</div>
+                    <div class="message">${message}</div>
+                `;
+
+            }, 800);
+        }
+
+    </script>
+
+</body>
+</html>
